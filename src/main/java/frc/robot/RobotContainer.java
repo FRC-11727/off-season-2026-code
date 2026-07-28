@@ -5,6 +5,7 @@
 package frc.robot;
 
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
@@ -16,10 +17,6 @@ import frc.robot.subsystems.DriveBaseSubsystem;
 import frc.robot.subsystems.IntakeSubsystem;
 import frc.robot.subsystems.ShooterSubsystem;
 import frc.robot.subsystems.TelemetryManager;
-import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
-import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.Commands;
 // create SendableChooser that allows you to pick what auto to run:
 // Autos.moveForwardAndShoot, Commands.none
 
@@ -49,10 +46,15 @@ public class RobotContainer {
 
     configureBindings();
     m_chooser.setDefaultOption("Do Nothing", Commands.none());
-    m_chooser.addOption("Move Forward and Shoot", Autos.moveForwardAndShoot(m_driveSubsystem, m_shooterSubsystem));
+    m_chooser.addOption(
+        "Move Forward and Shoot", Autos.moveForwardAndShoot(m_driveSubsystem, m_shooterSubsystem));
 
-    m_chooser.addOption("Drive Forward", m_driveSubsystem.run(() -> m_driveSubsystem.arcade(0.5, 0)).withTimeout(2));
-    m_chooser.addOption("Drive Backward", m_driveSubsystem.run(() -> m_driveSubsystem.arcade(-0.5, 0)).withTimeout(2));
+    m_chooser.addOption(
+        "Drive Forward",
+        m_driveSubsystem.run(() -> m_driveSubsystem.arcade(0.5, 0)).withTimeout(2));
+    m_chooser.addOption(
+        "Drive Backward",
+        m_driveSubsystem.run(() -> m_driveSubsystem.arcade(-0.5, 0)).withTimeout(2));
     SmartDashboard.putData("Auto Mode", m_chooser);
   }
 
@@ -93,13 +95,7 @@ public class RobotContainer {
     double currentRPM = m_intakeSubsystem.intakeMotor.getEncoder().getVelocity();
     Telemetry.telemeterizeIntake(currentSpeed, currentRPM);
   }
-    
 
-    // Add other autonomous command options here
- 
-
-    
-  
-
+  // Add other autonomous command options here
 
 }
