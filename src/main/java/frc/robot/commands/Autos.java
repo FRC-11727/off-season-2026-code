@@ -16,27 +16,28 @@ import frc.robot.subsystems.ShooterSubsystem;
 
 public final class Autos {
   /** Example static factory for an autonomous command. */
-  public static Command moveForwardAndShoot(DriveBaseSubsystem driveBaseSubsystem, ShooterSubsystem shooterSubsystem) {
+  public static Command moveForwardAndShoot(
+      DriveBaseSubsystem driveBaseSubsystem, ShooterSubsystem shooterSubsystem) {
     return Commands.sequence(
-      new DriveCommands(driveBaseSubsystem, () -> -1, () -> 0),
-      Commands.waitSeconds(2),
-      new DriveCommands(driveBaseSubsystem, () -> 0, () -> 0),
-      new ShooterCommands(shooterSubsystem),
-      Commands.waitSeconds(5),
-      new ShooterStopCommands(shooterSubsystem)
-  );
+        new DriveCommands(driveBaseSubsystem, () -> -1, () -> 0),
+        Commands.waitSeconds(2),
+        new DriveCommands(driveBaseSubsystem, () -> 0, () -> 0),
+        new ShooterCommands(shooterSubsystem),
+        Commands.waitSeconds(5),
+        new ShooterStopCommands(shooterSubsystem));
   }
 
   /**
-   * Creates a move back and shoot auto 
+   * Creates a move back and shoot auto
+   *
    * @param intakeSubsystem the current intake
    * @param driveBaseSubsystem the current drivebase
-   * @param shooterSubsystem the shooter 
+   * @param shooterSubsystem the shooter
    * @return A command sequence with the auto
    */
   public static Command moveBackIntakeAndShoot(
       IntakeSubsystem intakeSubsystem,
-      DriveBaseSubsystem driveBaseSubsystem, 
+      DriveBaseSubsystem driveBaseSubsystem,
       ShooterSubsystem shooterSubsystem) {
 
     return Commands.sequence(
@@ -58,8 +59,8 @@ public final class Autos {
         // 5. Drive forward toward intake spot & intake item
         Commands.race(
             new DriveCommands(driveBaseSubsystem, () -> -0.5, () -> 0),
-            Commands.run(() -> intakeSubsystem.intakeUntilBall(), intakeSubsystem).withTimeout(2.0)
-        ),
+            Commands.run(() -> intakeSubsystem.intakeUntilBall(), intakeSubsystem)
+                .withTimeout(2.0)),
 
         // 6. DRIVE BACKWARD out of the intake area to return to shooting distance
         new DriveCommands(driveBaseSubsystem, () -> 0.5, () -> 0).withTimeout(2.0),
@@ -72,11 +73,11 @@ public final class Autos {
 
         // 9. SHOOT!
         new ShooterCommands(shooterSubsystem).withTimeout(3.0),
-        new ShooterStopCommands(shooterSubsystem)
-    );
+        new ShooterStopCommands(shooterSubsystem));
   }
 
-  // move back, turn 45 degrees, keep moving back, go to intake spot, get intake, shoooooooooooooooooooot
+  // move back, turn 45 degrees, keep moving back, go to intake spot, get intake,
+  // shoooooooooooooooooooot
 
   private Autos() {
     throw new UnsupportedOperationException("This is a utility class!");

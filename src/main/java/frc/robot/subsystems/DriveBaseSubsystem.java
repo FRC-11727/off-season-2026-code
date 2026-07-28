@@ -4,6 +4,7 @@
 
 package frc.robot.subsystems;
 
+import com.ctre.phoenix6.hardware.Pigeon2;
 import com.revrobotics.PersistMode;
 import com.revrobotics.RelativeEncoder;
 import com.revrobotics.ResetMode;
@@ -18,13 +19,11 @@ import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants.DriveConstants;
-import com.ctre.phoenix6.hardware.Pigeon2;
 
 // implement a gyro using a pigeon2
 // 1. install CTRE phoenix 6 venderdep VVVVVVV
-// 2. create a pigeon 
+// 2. create a pigeon
 // 3. integrate that with your current odometry
-
 
 public class DriveBaseSubsystem extends SubsystemBase {
   // Motor Controllers
@@ -45,10 +44,10 @@ public class DriveBaseSubsystem extends SubsystemBase {
 
   // Robot Physical Constants (Adjust wheel diameter & gear ratio to your physical robot!)
   private static final double kWheelDiameterMeters = 0.1524; // 6 inches in meters
-  private static final double kGearRatio = 8.45;              // Example drivetrain gear ratio (8.45:1)
-  private static final double kTrackWidthMeters = 0.65;       // Distance between left and right wheels in meters
+  private static final double kGearRatio = 8.45; // Example drivetrain gear ratio (8.45:1)
+  private static final double kTrackWidthMeters =
+      0.65; // Distance between left and right wheels in meters
 
-  
   public DriveBaseSubsystem() {
     motortopleft = new SparkMax(DriveConstants.kMotorTL1, MotorType.kBrushless);
     motortopright = new SparkMax(DriveConstants.kMotorTR2, MotorType.kBrushless);
@@ -58,7 +57,7 @@ public class DriveBaseSubsystem extends SubsystemBase {
     m_leftEncoder = motortopleft.getEncoder();
     m_rightEncoder = motortopright.getEncoder();
     m_pigeon = new Pigeon2(DriveConstants.kPigeonCANID);
-    
+
     // Reset Pigeon heading to 0 degrees on startup
     m_pigeon.reset();
 
@@ -69,11 +68,13 @@ public class DriveBaseSubsystem extends SubsystemBase {
     SparkMaxConfig motorbottomleftconfig = new SparkMaxConfig();
     SparkMaxConfig motorbottomrightconfig = new SparkMaxConfig();
 
-    motortopleftconfig.encoder
+    motortopleftconfig
+        .encoder
         .positionConversionFactor(positionFactor)
         .velocityConversionFactor(velocityFactor);
 
-    motortoprightconfig.encoder
+    motortoprightconfig
+        .encoder
         .positionConversionFactor(positionFactor)
         .velocityConversionFactor(velocityFactor);
 
@@ -109,12 +110,9 @@ public class DriveBaseSubsystem extends SubsystemBase {
     drive = new DifferentialDrive(motortopleft::set, motortopright::set);
 
     // Initialize Odometry at (0,0) facing 0 degrees
-    
+
     m_odometry = new DifferentialDriveOdometry(
-        m_pigeon.getRotation2d(),
-        m_leftEncoder.getPosition(), 
-        m_rightEncoder.getPosition()
-    );
+        m_pigeon.getRotation2d(), m_leftEncoder.getPosition(), m_rightEncoder.getPosition());
 
     // Send 2D Field Widget to SmartDashboard
     SmartDashboard.putData("Field", m_field);
@@ -129,9 +127,11 @@ public class DriveBaseSubsystem extends SubsystemBase {
   public void stop() {
     drive.stopMotor();
   }
+
   public void zeroHeading() {
     m_pigeon.reset();
   }
+
   public Rotation2d getHeading() {
     return m_pigeon.getRotation2d();
   }
